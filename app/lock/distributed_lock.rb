@@ -26,6 +26,7 @@ module Analytics
         token = SecureRandom.hex(16)
         deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC, :millisecond) + @max_wait_ms
         loop do
+          # Fix here: use correct redis client method call with options
           ok = @redis.with { |c| c.set("lock:#{name}", token, nx: true, px: @ttl_ms) }
           return token if ok
 
